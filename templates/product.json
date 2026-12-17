@@ -217,11 +217,17 @@
                 "additional_class": ""
               },
               "blocks": {}
+            },
+            "rotule_pack": {
+              "type": "_rotule-pack",
+              "settings": {},
+              "blocks": {}
             }
           },
           "block_order": [
             "judge_me_reviews_preview_badge_Nq3gPJ",
-            "product_variant_picker_xWC3wF"
+            "product_variant_picker_xWC3wF",
+            "rotule_pack"
           ]
         },
         "text_livraison": {
@@ -420,7 +426,7 @@
                   "type": "text",
                   "settings": {
                     "show_on_display": "desktop_and_mobile",
-                    "text": "<p>Nos pièces sont <strong>fabriquées à la commande</strong>, ce qui garantit leur fraîcheur et leur qualité. Votre commande est expédiée sous <strong>3 jours ouvrés</strong> après validation.<br/><br/><strong>Délais de livraison estimés :</strong><br/>• Colissimo : 2-3 jours ouvrés après expédition<br/>• Mondial Relais : 4-6 jours ouvrés après expédition<br/><br/>Vous recevrez un email de confirmation avec votre numéro de suivi dès l'expédition.</p>",
+                    "text": "<p>Nos pièces sont <strong>fabriquées à la commande</strong>, ce qui garantit leur fraîcheur et leur qualité. Les colis partent <strong>2 fois par semaine</strong>.<br/><br/><strong>Délais de livraison estimés :</strong><br/>• Colissimo : 2-3 jours ouvrés après expédition<br/>• Mondial Relais : 4-6 jours ouvrés après expédition<br/><br/>Vous recevrez un email de confirmation avec votre numéro de suivi dès l'expédition.</p>",
                     "text_style": "paragraph",
                     "paragraph_font_size": "normal",
                     "font_weight": 400,

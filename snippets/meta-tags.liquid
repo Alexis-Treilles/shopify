@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 {%- liquid
-  assign camaraid_default_description = "Camaraid — Pièces plastiques rares et accessoires fabriqués en France pour Renault 4L, R5, R6 et motos. Compatibilité garantie, expédié sous 3 jours."
+  assign camaraid_default_description = "Camaraid — Pièces plastiques rares et accessoires fabriqués en France pour Renault 4L, R5, R6 et motos. Compatibilité garantie, expédié 2 fois par semaine."
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
@@ -30,6 +30,14 @@
   <meta property="og:image:width" content="{{ page_image.width }}">
   <meta property="og:image:height" content="{{ page_image.height }}">
 {% endif %}
+
+{%- unless page_image %}
+  <meta property="og:image" content="https:{{ 'partage-camaraid.jpg' | asset_url }}">
+  <meta property="og:image:secure_url" content="https:{{ 'partage-camaraid.jpg' | asset_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rotules de levier de vitesse Renault 4 fabriquées par Camaraid">
+{%- endunless %}
 
 {% if request.page_type == 'index' %}
   {% render 'organization-schema' %}

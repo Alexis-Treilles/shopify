@@ -4,6 +4,7 @@
   @example
   {% render 'shipping-popup' %}
 {%- enddoc -%}
+<script type="module" src="{{ 'rotule-pack.js' | asset_url }}"></script>
 <script type="module" src="{{ 'shipping-popup.js' | asset_url }}"></script>
 
 <shipping-popup>
@@ -15,8 +16,8 @@
       <p class="h5 shipping-popup__title" id="shipping-popup-title">Ajouté au panier !</p>
       <div class="shipping-popup__gauge" data-ref="shipping-popup-gauge" hidden></div>
       <form class="shipping-popup__again" data-ref="shipping-popup-again" hidden>
-        <p class="shipping-popup__again-title">Besoin d'un autre ?</p>
-        <div class="shipping-popup__options" data-ref="shipping-popup-options"></div>
+        <p class="shipping-popup__again-title" data-ref="shipping-popup-again-title">Besoin d'un autre ?</p>
+        <div class="option-selects" data-ref="shipping-popup-options"></div>
         <button class="button button--secondary button--full-width" type="submit" data-ref="shipping-popup-add">
           <span></span>
         </button>
@@ -102,6 +103,14 @@
     text-align: left;
   }
 
+  .shipping-popup__again--offer {
+    border: 2px solid #1e8449;
+  }
+
+  .shipping-popup__again--offer .shipping-popup__again-title {
+    font-size: 1.15em;
+  }
+
   .shipping-popup__again[hidden],
   .shipping-popup__error[hidden] {
     display: none;
@@ -120,19 +129,19 @@
     color: #b3261e;
   }
 
-  .shipping-popup__options {
+  .option-selects {
     display: grid;
     gap: 10px;
   }
 
-  .shipping-popup__options label {
+  .option-selects label {
     display: grid;
     grid-template-columns: 5em minmax(0, 1fr);
     align-items: center;
     gap: 10px;
   }
 
-  .shipping-popup__options select {
+  .option-selects select {
     width: 100%;
     min-height: 44px;
     padding: 0 10px;

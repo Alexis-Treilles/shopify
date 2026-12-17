@@ -1,9 +1,11 @@
 import { ThemeEvents, CartUpdatedEvent } from '@theme/events';
+import { SECOND_PRICE, isInOffer, packPrice, formatPrice, buildOptionSelects, readOptionSelects } from '@theme/rotule-pack';
 
 /**
  * Popup affiché après un ajout au panier. Il reprend la jauge « livraison offerte » rendue
  * par Shopify dans le panier latéral (donc avec le seuil du pays du client) et propose
- * d'ajouter un second article, identique ou dans une autre couleur / version.
+ * d'ajouter un autre article, identique ou dans une autre couleur / version. Quand le panier
+ * contient une rotule sans paire, il propose la 2e à 14 €.
  */
 class ShippingPopup extends HTMLElement {
   connectedCallback() {
@@ -12,6 +14,7 @@ class ShippingPopup extends HTMLElement {
     this.heading = this.querySelector('.shipping-popup__title');
     this.gauge = ref('gauge');
     this.form = ref('again');
+    this.againTitle = ref('again-title');
     this.options = ref('options');
     this.addButton = ref('add');
     this.error = ref('error');
@@ -58,47 +61,50 @@ class ShippingPopup extends HTMLElement {
 
     if (data.source === 'shipping-popup') {
       this.heading.textContent = 'Article ajouté !';
-      return;
+    } else {
+      this.heading.textContent = 'Ajouté au panier !';
     }
-
-    this.heading.textContent = 'Ajouté au panier !';
-    this.#prepareSecondItem(data.items?.[0]);
+    this.#prepareNextItem(data.items?.[0]);
     if (!this.dialog.open) this.dialog.showModal();
   }
 
   /** Prépare les listes couleur / version, réglées sur l'article qui vient d'être ajouté */
-  async #prepareSecondItem(item) {
+  async #prepareNextItem(item) {
     this.item = item;
     this.form.hidden = true;
     this.error.hidden = true;
     if (!item?.handle) return;
 
     try {
-      const response = await fetch(`${window.Shopify?.routes?.root || '/'}products/${item.handle}.js`);
-      if (!response.ok) return;
-      const product = await response.json();
+      const root = window.Shopify?.routes?.root || '/';
+      const [product, cart] = await Promise.all(
+        [`${root}products/${item.handle}.js`, `${root}cart.js`].map(async (url) => {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        }),
+      );
       if (this.item !== item) return; // un autre article a été ajouté entre-temps
 
-      this.product = product;
-      const added = product.variants.find((variant) => variant.id === item.variant_id);
-      if (!added) return;
+      this.added = product.variants.find((variant) => variant.id === item.variant_id);
+      if (!this.added) return;
 
-      this.options.replaceChildren(
-        ...product.options
-          .filter((option) => option.values.length > 1)
-          .map((option) => {
-            const label = document.createElement('label');
-            const name = document.createElement('span');
-            const select = document.createElement('select');
-            name.textContent = option.name;
-            select.dataset.position = option.position;
-            option.values.forEach((value) => select.add(new Option(value, value)));
-            select.value = added.options[option.position - 1];
-            label.append(name, select);
-            return label;
-          }),
+      const rotules = cart.items.reduce((sum, line) => sum + (isInOffer(line.sku) ? line.quantity : 0), 0);
+      this.offer = isInOffer(this.added.sku) && rotules % 2 === 1;
+      this.variants = this.offer ? product.variants.filter((variant) => isInOffer(variant.sku)) : product.variants;
+
+      const freeShipping = window.Shopify?.country === 'FR' ? ' + port gratuit' : '';
+      this.againTitle.textContent = this.offer
+        ? `${formatPrice(SECOND_PRICE)} la seconde rotule${freeShipping}`
+        : "Besoin d'un autre ?";
+      this.form.classList.toggle('shipping-popup__again--offer', this.offer);
+
+      buildOptionSelects(
+        this.options,
+        product.options.map((option) => option.name),
+        this.variants,
+        this.added,
       );
-      this.added = added;
       this.#updateAddButton();
       this.form.hidden = false;
     } catch (error) {
@@ -107,22 +113,19 @@ class ShippingPopup extends HTMLElement {
   }
 
   #selectedVariant() {
-    const wanted = [...this.added.options];
-    this.options.querySelectorAll('select').forEach((select) => {
-      wanted[select.dataset.position - 1] = select.value;
-    });
-    return this.product.variants.find((variant) => variant.options.every((value, i) => value === wanted[i]));
+    return readOptionSelects(this.options, this.variants, this.added);
   }
 
   #updateAddButton() {
     const variant = this.#selectedVariant();
-    const price = ((variant?.price || 0) / 100).toLocaleString('fr-FR', {
-      style: 'currency',
-      currency: Theme.currency,
-      trailingZeroDisplay: 'stripIfInteger',
-    });
+    let text = 'Indisponible';
+    if (variant?.available) {
+      text = this.offer
+        ? `Ajouter la seconde | ${formatPrice(packPrice(this.added, variant) - this.added.price)}`
+        : `Ajouter un autre | ${formatPrice(variant.price)}`;
+    }
     this.addButton.disabled = !variant?.available;
-    this.addButton.firstElementChild.textContent = variant?.available ? `Ajouter un autre | ${price}` : 'Indisponible';
+    this.addButton.firstElementChild.textContent = text;
     this.error.hidden = true;
   }
 

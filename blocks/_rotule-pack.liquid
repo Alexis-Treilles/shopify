@@ -1,0 +1,129 @@
+{%- doc -%}
+  Choix « 1 rotule / pack de 2 ». Ne s'affiche que sur la rotule (SKU ROT-4L-…).
+  Le comportement et le prix de la 2e rotule sont dans assets/rotule-pack.js.
+{%- enddoc -%}
+{% liquid
+  assign product = closest.product | default: product
+  assign first_sku = product.variants.first.sku | default: ''
+%}
+{% if first_sku contains 'ROT-4L-' %}
+  {%- assign current = product.selected_or_first_available_variant -%}
+  <rotule-pack class="rotule-pack" data-ref="quantity-breaks" {{ block.shopify_attributes }}>
+    <script type="application/json">
+      {
+        "options": {{ product.options | json }},
+        "variants": [
+          {%- for variant in product.variants -%}
+            {"id": {{ variant.id }}, "sku": {{ variant.sku | json }}, "price": {{ variant.price }}, "available": {{ variant.available }}, "options": {{ variant.options | json }}}
+            {%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+    <label class="rotule-pack__choice">
+      <input type="radio" name="rotule_pack" value="1" checked>
+      <span class="rotule-pack__text"><strong>1 rotule</strong></span>
+      <strong data-ref="rotule-pack-single-price">{{ current.price | money }}</strong>
+    </label>
+    <label class="rotule-pack__choice">
+      <input type="radio" name="rotule_pack" value="2">
+      <span class="rotule-pack__text">
+        <strong>Pack de 2 rotules</strong>
+        {% if localization.country.iso_code == 'FR' %}
+          <span class="rotule-pack__gift">Livraison Mondial Relay offerte</span>
+        {% endif %}
+      </span>
+      <span class="rotule-pack__prices">
+        <s data-ref="rotule-pack-compare"></s>
+        <strong data-ref="rotule-pack-price"></strong>
+      </span>
+    </label>
+    <div class="rotule-pack__second" data-ref="rotule-pack-second" hidden>
+      <p>Votre 2e rotule</p>
+      <div class="option-selects" data-ref="rotule-pack-options"></div>
+    </div>
+  </rotule-pack>
+{% endif %}
+
+{% stylesheet %}
+  .rotule-pack {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .rotule-pack[hidden],
+  .rotule-pack__second[hidden] {
+    display: none;
+  }
+
+  .rotule-pack__choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 1px solid rgb(0 0 0 / 20%);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .rotule-pack__choice:has(input:checked) {
+    border-color: currentcolor;
+    box-shadow: inset 0 0 0 1px currentcolor;
+  }
+
+  .rotule-pack__choice:has(input:focus-visible) {
+    outline: 2px solid #1e8449;
+    outline-offset: 2px;
+  }
+
+  .rotule-pack__choice input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #1e8449;
+  }
+
+  .rotule-pack__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rotule-pack__gift {
+    color: #1e8449;
+    font-size: 0.9em;
+  }
+
+  .rotule-pack__prices {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .rotule-pack__prices s {
+    opacity: 0.6;
+  }
+
+  .rotule-pack__second {
+    display: grid;
+    gap: 10px;
+    padding: 0 14px;
+  }
+
+  .rotule-pack__second p {
+    margin: 0;
+    font-weight: 700;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pack de 2 rotules",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Pack de 2 rotules" }]
+}
+{% endschema %}
