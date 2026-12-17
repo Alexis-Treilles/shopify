@@ -1,6 +1,6 @@
 {%- doc -%}
-  Choix « 1 rotule / pack de 2 ». Ne s'affiche que sur la rotule (SKU ROT-4L-…).
-  Le comportement et le prix de la 2e rotule sont dans assets/rotule-pack.js.
+  Choix « 1 rotule / pack de 2 / pack de 3 ». Ne s'affiche que sur la rotule (SKU ROT-4L-…).
+  Le comportement et le prix des packs sont dans assets/rotule-pack.js.
 {%- enddoc -%}
 {% liquid
   assign product = closest.product | default: product
@@ -20,28 +20,51 @@
         ]
       }
     </script>
-    <label class="rotule-pack__choice">
+    {%- liquid
+      assign country = localization.country.iso_code
+      assign relay_free_from_45 = 'BE,ES,PT,DE,IT' | split: ','
+      assign gift_2 = ''
+      assign gift_3 = ''
+      if country == 'FR'
+        assign gift_2 = 'Livraison Mondial Relay offerte'
+        assign gift_3 = 'Livraison à domicile offerte'
+      elsif relay_free_from_45 contains country
+        assign gift_3 = 'Livraison Mondial Relay offerte'
+      endif
+    -%}
+    <label class="rotule-pack__choice" data-pack-size="1">
       <input type="radio" name="rotule_pack" value="1" checked>
       <span class="rotule-pack__text"><strong>1 rotule</strong></span>
-      <strong data-ref="rotule-pack-single-price">{{ current.price | money }}</strong>
+      <strong data-ref="rotule-pack-price">{{ current.price | money }}</strong>
     </label>
-    <label class="rotule-pack__choice">
-      <input type="radio" name="rotule_pack" value="2">
-      <span class="rotule-pack__text">
-        <strong>Pack de 2 rotules</strong>
-        {% if localization.country.iso_code == 'FR' %}
-          <span class="rotule-pack__gift">Livraison Mondial Relay offerte</span>
-        {% endif %}
-      </span>
-      <span class="rotule-pack__prices">
-        <s data-ref="rotule-pack-compare"></s>
-        <strong data-ref="rotule-pack-price"></strong>
-      </span>
-    </label>
-    <div class="rotule-pack__second" data-ref="rotule-pack-second" hidden>
-      <p>Votre 2e rotule</p>
-      <div class="option-selects" data-ref="rotule-pack-options"></div>
-    </div>
+    {%- for size in (2..3) -%}
+      {%- liquid
+        assign gift = gift_2
+        if size == 3
+          assign gift = gift_3
+        endif
+      -%}
+      <label class="rotule-pack__choice" data-pack-size="{{ size }}">
+        <input type="radio" name="rotule_pack" value="{{ size }}">
+        <span class="rotule-pack__text">
+          <span class="rotule-pack__name">
+            <strong>Pack de {{ size }} rotules</strong>
+            {% if size == 2 %}<span class="rotule-pack__badge">Recommandé</span>{% endif %}
+          </span>
+          {% if gift != blank %}<span class="rotule-pack__gift">{{ gift }}</span>{% endif %}
+        </span>
+        <span class="rotule-pack__prices">
+          <s data-ref="rotule-pack-compare"></s>
+          <strong data-ref="rotule-pack-price"></strong>
+        </span>
+      </label>
+    {%- endfor -%}
+    {%- for number in (2..3) -%}
+      <div class="rotule-pack__extra" data-ref="rotule-pack-extra" hidden>
+        <p>Votre {{ number }}e rotule</p>
+        <div class="option-selects" data-ref="rotule-pack-options"></div>
+      </div>
+    {%- endfor -%}
   </rotule-pack>
 {% endif %}
 
@@ -53,7 +76,7 @@
   }
 
   .rotule-pack[hidden],
-  .rotule-pack__second[hidden] {
+  .rotule-pack__extra[hidden] {
     display: none;
   }
 
@@ -92,6 +115,21 @@
     min-width: 0;
   }
 
+  .rotule-pack__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+  }
+
+  .rotule-pack__badge {
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #1e8449;
+    color: #fff;
+    font-size: 0.75em;
+  }
+
   .rotule-pack__gift {
     color: #1e8449;
     font-size: 0.9em;
@@ -107,13 +145,13 @@
     opacity: 0.6;
   }
 
-  .rotule-pack__second {
+  .rotule-pack__extra {
     display: grid;
     gap: 10px;
     padding: 0 14px;
   }
 
-  .rotule-pack__second p {
+  .rotule-pack__extra p {
     margin: 0;
     font-weight: 700;
   }
@@ -121,9 +159,9 @@
 
 {% schema %}
 {
-  "name": "Pack de 2 rotules",
+  "name": "Packs de rotules",
   "tag": null,
   "settings": [],
-  "presets": [{ "name": "Pack de 2 rotules" }]
+  "presets": [{ "name": "Packs de rotules" }]
 }
 {% endschema %}

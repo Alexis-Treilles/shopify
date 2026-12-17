@@ -1,17 +1,27 @@
 import { ThemeEvents, QuantityBreaksUpdatedEvent } from '@theme/events';
 
 /**
- * Offre « 2e rotule à 14 € ». Le prix réel vient de deux remises automatiques Shopify
- * (« 2e rotule à 14 € », -2 € sur la version normale, -4 € sur la simplifiée) :
- * ce fichier ne fait que l'afficher. Changer l'une oblige à changer l'autre.
+ * Packs de 2 et 3 rotules. Le prix réel vient des remises automatiques Shopify « 2e rotule à
+ * 14 € », « 2e rotule à 14 € (simplifiée) », « Pack de 3 rotules » et « Pack de 3 rotules
+ * (mixte) » : ce fichier ne fait que l'afficher. Changer l'un oblige à changer l'autre.
  */
-export const SECOND_PRICE = 1400;
+
+/** Remise en centimes, selon la taille du pack puis le nombre de versions simplifiées */
+const DISCOUNTS = {
+  2: [200, 400, 400],
+  3: [300, 500, 400, 400],
+};
 
 /** Les « Fin de bobines », déjà à 13 €, sont exclues de l'offre */
 export const isInOffer = (sku) => /^ROT-4L-(?!FIN)/.test(sku || '');
 
-/** Prix des deux rotules : Shopify applique toujours la remise la plus forte */
-export const packPrice = (first, second) => SECOND_PRICE + Math.min(first.price, second.price);
+const sum = (variants) => variants.reduce((total, variant) => total + variant.price, 0);
+
+/** Prix de 2 ou 3 rotules ({ sku, price }) une fois la remise appliquée */
+export function packPrice(variants) {
+  const simplified = variants.filter((variant) => variant.sku.endsWith('-S')).length;
+  return sum(variants) - (DISCOUNTS[variants.length]?.[simplified] || 0);
+}
 
 export const formatPrice = (cents) =>
   (cents / 100).toLocaleString('fr-FR', {
@@ -48,8 +58,8 @@ export function readOptionSelects(container, variants, current) {
 }
 
 /**
- * Choix « 1 rotule / pack de 2 » de la fiche produit. Il expose la même interface que
- * quantity-breaks.js, pour que product-form.js calcule le prix et ajoute les deux variantes.
+ * Choix « 1 rotule / pack de 2 / pack de 3 » de la fiche produit. Il expose la même interface
+ * que quantity-breaks.js, pour que product-form.js calcule le prix et ajoute les variantes.
  */
 class RotulePack extends HTMLElement {
   connectedCallback() {
@@ -57,15 +67,19 @@ class RotulePack extends HTMLElement {
     this.variants = data.variants;
     this.optionNames = data.options;
     this.offerVariants = this.variants.filter((variant) => isInOffer(variant.sku) && variant.available);
-    this.second = this.querySelector('[data-ref="rotule-pack-second"]');
-    this.selects = this.querySelector('[data-ref="rotule-pack-options"]');
-    this.packInput = this.querySelector('input[value="2"]');
-    this.secondTouched = false;
+    // Les rotules 2 et 3 : chacune a ses listes couleur / version
+    this.extras = [...this.querySelectorAll('[data-ref="rotule-pack-extra"]')].map((element) => ({
+      element,
+      selects: element.querySelector('[data-ref="rotule-pack-options"]'),
+      base: null,
+      touched: false,
+    }));
 
     this.variantUpdatedHandler = () => this.#refresh();
     document.addEventListener(ThemeEvents.variantUpdated, this.variantUpdatedHandler);
     this.addEventListener('change', (event) => {
-      if (event.target.matches('select')) this.secondTouched = true;
+      const extra = this.extras.find(({ element }) => element.contains(event.target));
+      if (extra) extra.touched = true;
       this.#refresh();
     });
     this.#refresh();
@@ -80,12 +94,17 @@ class RotulePack extends HTMLElement {
     return this.variants.find((variant) => String(variant.id) === String(id)) || this.variants[0];
   }
 
-  #secondVariant() {
-    return readOptionSelects(this.selects, this.offerVariants, this.secondBase);
+  #size() {
+    return Number(this.querySelector('input[type="radio"]:checked').value);
   }
 
-  #isPack() {
-    return this.packInput.checked && Boolean(this.#secondVariant());
+  /** Les variantes d'un pack de la taille donnée */
+  #pack(size) {
+    const first = this.#first();
+    const extras = this.extras
+      .slice(0, size - 1)
+      .map(({ selects, base }) => (base && readOptionSelects(selects, this.offerVariants, base)) || first);
+    return [first, ...extras];
   }
 
   #refresh() {
@@ -94,18 +113,23 @@ class RotulePack extends HTMLElement {
     this.hidden = !inOffer;
     if (!inOffer) this.querySelector('input[value="1"]').checked = true;
 
-    // La 2e rotule suit la première tant que le client ne l'a pas changée
-    if (inOffer && !this.secondTouched) {
-      this.secondBase = first;
-      buildOptionSelects(this.selects, this.optionNames, this.offerVariants, first);
-    }
-    this.second.hidden = !this.packInput.checked;
+    const size = this.#size();
+    this.extras.forEach((extra, index) => {
+      // Une rotule suit la première tant que le client ne l'a pas changée
+      if (inOffer && !extra.touched) {
+        extra.base = first;
+        buildOptionSelects(extra.selects, this.optionNames, this.offerVariants, first);
+      }
+      extra.element.hidden = size < index + 2;
+    });
 
     if (inOffer) {
-      const second = this.#secondVariant() || first;
-      this.querySelector('[data-ref="rotule-pack-single-price"]').textContent = formatPrice(first.price);
-      this.querySelector('[data-ref="rotule-pack-price"]').textContent = formatPrice(packPrice(first, second));
-      this.querySelector('[data-ref="rotule-pack-compare"]').textContent = formatPrice(first.price + second.price);
+      this.querySelectorAll('[data-pack-size]').forEach((choice) => {
+        const pack = this.#pack(Number(choice.dataset.packSize));
+        choice.querySelector('[data-ref="rotule-pack-price"]').textContent = formatPrice(packPrice(pack));
+        const compare = choice.querySelector('[data-ref="rotule-pack-compare"]');
+        if (compare) compare.textContent = formatPrice(sum(pack));
+      });
     }
     this.dispatchEvent(new QuantityBreaksUpdatedEvent());
   }
@@ -116,20 +140,16 @@ class RotulePack extends HTMLElement {
   }
 
   getSelectedQuantity() {
-    return { dataset: { quantity: this.#isPack() ? 2 : 1 } };
+    return { dataset: { quantity: this.#size() } };
   }
 
   getSelectedItems() {
-    const items = [{ id: this.#first().id, quantity: 1 }];
-    if (this.#isPack()) items.push({ id: this.#secondVariant().id, quantity: 1 });
-    return items;
+    return this.#pack(this.#size()).map((variant) => ({ id: variant.id, quantity: 1 }));
   }
 
   getPrices() {
-    const first = this.#first();
-    if (!this.#isPack()) return { price: first.price, compareAtPrice: first.price };
-    const second = this.#secondVariant();
-    return { price: packPrice(first, second), compareAtPrice: first.price + second.price };
+    const pack = this.#pack(this.#size());
+    return { price: packPrice(pack), compareAtPrice: sum(pack) };
   }
 
   getDiscount() {

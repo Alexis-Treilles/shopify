@@ -5,7 +5,7 @@ import { isInOffer, packPrice, formatPrice, buildOptionSelects, readOptionSelect
  * Popup affiché après un ajout au panier. Il reprend la jauge « livraison offerte » rendue
  * par Shopify dans le panier latéral (donc avec le seuil du pays du client) et propose
  * d'ajouter un autre article, identique ou dans une autre couleur / version. Quand le panier
- * contient une rotule sans paire, il propose la 2e à 14 €.
+ * contient 1 ou 2 rotules, il propose de passer au pack supérieur.
  */
 class ShippingPopup extends HTMLElement {
   connectedCallback() {
@@ -90,8 +90,11 @@ class ShippingPopup extends HTMLElement {
       this.added = product.variants.find((variant) => variant.id === item.variant_id);
       if (!this.added) return;
 
-      const rotules = cart.items.reduce((sum, line) => sum + (isInOffer(line.sku) ? line.quantity : 0), 0);
-      this.offer = isInOffer(this.added.sku) && rotules % 2 === 1;
+      // Rotules déjà au panier, une entrée par unité
+      this.rotules = cart.items
+        .filter((line) => isInOffer(line.sku))
+        .flatMap((line) => Array(line.quantity).fill({ sku: line.sku, price: line.original_price }));
+      this.offer = isInOffer(this.added.sku) && [1, 2].includes(this.rotules.length);
       this.variants = this.offer ? product.variants.filter((variant) => isInOffer(variant.sku)) : product.variants;
 
       this.form.classList.toggle('shipping-popup__again--offer', this.offer);
@@ -117,10 +120,12 @@ class ShippingPopup extends HTMLElement {
     const variant = this.#selectedVariant();
     let text = 'Indisponible';
     if (this.offer && variant) {
-      const pack = packPrice(this.added, variant);
-      const extra = formatPrice(pack - this.added.price);
-      const freeShipping = window.Shopify?.country === 'FR' ? ' et la livraison Mondial Relay est offerte' : '';
-      this.againTitle.textContent = `Passez au pack de 2 rotules à ${formatPrice(pack)}`;
+      const size = this.rotules.length + 1;
+      const pack = packPrice([...this.rotules, variant]);
+      const extra = formatPrice(pack - packPrice(this.rotules));
+      const delivery = size === 2 ? 'la livraison Mondial Relay' : 'la livraison à domicile';
+      const freeShipping = window.Shopify?.country === 'FR' ? ` et ${delivery} est offerte` : '';
+      this.againTitle.textContent = `Passez au pack de ${size} rotules à ${formatPrice(pack)}`;
       this.againText.textContent = `Ajoutez une rotule pour ${extra}${freeShipping}.`;
       if (variant.available) text = `Ajouter une rotule | ${extra}`;
     } else {
