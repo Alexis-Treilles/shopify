@@ -1,5 +1,5 @@
 import { ThemeEvents, CartUpdatedEvent } from '@theme/events';
-import { SECOND_PRICE, isInOffer, packPrice, formatPrice, buildOptionSelects, readOptionSelects } from '@theme/rotule-pack';
+import { isInOffer, packPrice, formatPrice, buildOptionSelects, readOptionSelects } from '@theme/rotule-pack';
 
 /**
  * Popup affiché après un ajout au panier. Il reprend la jauge « livraison offerte » rendue
@@ -15,6 +15,7 @@ class ShippingPopup extends HTMLElement {
     this.gauge = ref('gauge');
     this.form = ref('again');
     this.againTitle = ref('again-title');
+    this.againText = ref('again-text');
     this.options = ref('options');
     this.addButton = ref('add');
     this.error = ref('error');
@@ -93,10 +94,6 @@ class ShippingPopup extends HTMLElement {
       this.offer = isInOffer(this.added.sku) && rotules % 2 === 1;
       this.variants = this.offer ? product.variants.filter((variant) => isInOffer(variant.sku)) : product.variants;
 
-      const freeShipping = window.Shopify?.country === 'FR' ? ' + port gratuit' : '';
-      this.againTitle.textContent = this.offer
-        ? `${formatPrice(SECOND_PRICE)} la seconde rotule${freeShipping}`
-        : "Besoin d'un autre ?";
       this.form.classList.toggle('shipping-popup__again--offer', this.offer);
 
       buildOptionSelects(
@@ -119,11 +116,18 @@ class ShippingPopup extends HTMLElement {
   #updateAddButton() {
     const variant = this.#selectedVariant();
     let text = 'Indisponible';
-    if (variant?.available) {
-      text = this.offer
-        ? `Ajouter la seconde | ${formatPrice(packPrice(this.added, variant) - this.added.price)}`
-        : `Ajouter un autre | ${formatPrice(variant.price)}`;
+    if (this.offer && variant) {
+      const pack = packPrice(this.added, variant);
+      const extra = formatPrice(pack - this.added.price);
+      const freeShipping = window.Shopify?.country === 'FR' ? ' et la livraison Mondial Relay est offerte' : '';
+      this.againTitle.textContent = `Passez au pack de 2 rotules à ${formatPrice(pack)}`;
+      this.againText.textContent = `Ajoutez une rotule pour ${extra}${freeShipping}.`;
+      if (variant.available) text = `Ajouter une rotule | ${extra}`;
+    } else {
+      this.againTitle.textContent = "Besoin d'un autre ?";
+      if (variant?.available) text = `Ajouter un autre | ${formatPrice(variant.price)}`;
     }
+    this.againText.hidden = !this.offer;
     this.addButton.disabled = !variant?.available;
     this.addButton.firstElementChild.textContent = text;
     this.error.hidden = true;
