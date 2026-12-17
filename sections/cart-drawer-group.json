@@ -22,21 +22,21 @@
                 "show_on_display": "desktop_and_mobile",
                 "progress_bar_based_on": "value",
                 "collection": "",
-                "step1_text": "Plus que # pour la livraison Point Relais offerte !",
+                "step1_text": "Plus que # pour la livraison Mondial Relay offerte !",
                 "step1_value": 30,
                 "step1_quantity": 3,
                 "step1_label": "Livraison Mondial Relay offerte",
-                "step2_text": "Plus que # pour la livraison Colissimo offerte !",
+                "step2_text": "",
                 "step2_quantity": 0,
-                "step2_label": "Livraison Colissimo offerte",
+                "step2_label": "",
                 "step3_text": "",
                 "step3_quantity": 0,
                 "step3_label": "",
-                "step_completed_text": "🎉 Livraison offerte débloquée !",
+                "step_completed_text": "🎉 Livraison Mondial Relay offerte !",
                 "margin_top": 0,
                 "margin_bottom": 0,
                 "additional_class": "",
-                "step2_value": 45
+                "step2_value": 0
               },
               "blocks": {}
             }

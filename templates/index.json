@@ -122,7 +122,7 @@
                       "name": "t:text",
                       "settings": {
                         "show_on_display": "desktop_only",
-                        "text": "<p>🏁 Éprouvé au 4L Trophy 2026 ·  🔧 80+ commandes</p>",
+                        "text": "<p>🏁 Éprouvé au 4L Trophy 2026 ·  🔧 200+ commandes</p>",
                         "text_style": "paragraph",
                         "paragraph_font_size": "normal",
                         "font_weight": 400,
@@ -1517,7 +1517,7 @@
                   "name": "t:title",
                   "settings": {
                     "show_on_display": "desktop_and_mobile",
-                    "text": "<p>80+</p>",
+                    "text": "<p>200+</p>",
                     "text_style": "h2",
                     "paragraph_font_size": "normal",
                     "font_weight": 400,
@@ -1737,7 +1737,7 @@
               "name": "t:text",
               "settings": {
                 "show_on_display": "desktop_and_mobile",
-                "text": "<p>*Plus de 80 ventes réalisées. Produits éprouvés sur le 4L Trophy 2026.</p>",
+                "text": "<p>*Plus de 200 ventes réalisées. Produits éprouvés sur le 4L Trophy 2026.</p>",
                 "text_style": "paragraph",
                 "paragraph_font_size": "normal",
                 "font_weight": 400,

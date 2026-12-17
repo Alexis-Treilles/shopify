@@ -16,15 +16,14 @@
     {% assign step2_value = block.settings.step2_value | times: 100.0 %}
     {%- liquid
       comment
-        Seuils réels hors France : point relais offert dès 45 €, domicile dès 60 €.
-        Les autres pays n'ont pas ces paliers : la barre est masquée.
+        Seuils réels hors France : point relais offert dès 45 €.
+        Les autres pays n'ont pas ce palier : la barre est masquée.
       endcomment
       assign ship_country = localization.country.iso_code
       assign ship_eu_free = 'BE,ES,PT,DE,IT' | split: ','
       assign hide_progress = false
       if ship_eu_free contains ship_country
         assign step1_value = 4500.0
-        assign step2_value = 6000.0
       elsif ship_country != 'FR'
         assign hide_progress = true
       endif

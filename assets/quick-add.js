@@ -98,6 +98,7 @@ class QuickAddComponent extends HTMLElement {
             itemCount: newItemCount,
             source: 'quick-add',
             sections: data.sections,
+            items: data.items,
           },
         ),
       );

@@ -2676,8 +2676,7 @@
       {
         "type": "text",
         "id": "youtube_url",
-        "label": "Youtube",
-        "default": "https://www.youtube.com/@themefullstack"
+        "label": "Youtube"
       },
       {
         "type": "text",
@@ -2692,8 +2691,7 @@
       {
         "type": "text",
         "id": "linkedin_url",
-        "label": "LinkedIn",
-        "default": "https://www.linkedin.com/company/themefullstack/"
+        "label": "LinkedIn"
       },
       {
         "type": "text",

@@ -14,6 +14,14 @@
       </button>
       <p class="h5 shipping-popup__title" id="shipping-popup-title">Ajouté au panier !</p>
       <div class="shipping-popup__gauge" data-ref="shipping-popup-gauge" hidden></div>
+      <form class="shipping-popup__again" data-ref="shipping-popup-again" hidden>
+        <p class="shipping-popup__again-title">Besoin d'un second ?</p>
+        <div class="shipping-popup__options" data-ref="shipping-popup-options"></div>
+        <button class="button button--secondary button--full-width" type="submit" data-ref="shipping-popup-add">
+          <span></span>
+        </button>
+        <p class="shipping-popup__error" data-ref="shipping-popup-error" role="alert" hidden></p>
+      </form>
       <div class="shipping-popup__actions">
         <button class="button button--full-width" type="button" data-ref="shipping-popup-cart">
           <span>Voir mon panier</span>
@@ -83,6 +91,58 @@
   .shipping-popup__gauge .cart-progress-bar__label {
     font-size: 1.15em;
     font-weight: 700;
+  }
+
+  .shipping-popup__again {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid rgb(0 0 0 / 15%);
+    border-radius: 8px;
+    text-align: left;
+  }
+
+  .shipping-popup__again[hidden],
+  .shipping-popup__error[hidden] {
+    display: none;
+  }
+
+  .shipping-popup__again-title,
+  .shipping-popup__error {
+    margin: 0;
+  }
+
+  .shipping-popup__again-title {
+    font-weight: 700;
+  }
+
+  .shipping-popup__error {
+    color: #b3261e;
+  }
+
+  .shipping-popup__options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .shipping-popup__options label {
+    display: grid;
+    grid-template-columns: 5em minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+
+  .shipping-popup__options select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid rgb(0 0 0 / 25%);
+    border-radius: 8px;
+    background: var(--color-background);
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    text-overflow: ellipsis;
   }
 
   .shipping-popup__actions {

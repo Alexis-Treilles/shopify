@@ -251,6 +251,7 @@ class ProductForm extends HTMLElement {
               itemCount: newItemCount,
               source: 'product-form',
               sections: response.sections,
+              items: response.items,
             },
           ),
         );
