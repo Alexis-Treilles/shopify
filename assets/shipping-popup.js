@@ -9,7 +9,7 @@ class ShippingPopup extends HTMLElement {
   connectedCallback() {
     const ref = (name) => this.querySelector(`[data-ref="shipping-popup-${name}"]`);
     this.dialog = this.querySelector('dialog');
-    this.title = this.querySelector('.shipping-popup__title');
+    this.heading = this.querySelector('.shipping-popup__title');
     this.gauge = ref('gauge');
     this.form = ref('again');
     this.options = ref('options');
@@ -57,11 +57,11 @@ class ShippingPopup extends HTMLElement {
     this.gauge.hidden = !bar;
 
     if (data.source === 'shipping-popup') {
-      this.title.textContent = 'Second article ajouté !';
+      this.heading.textContent = 'Second article ajouté !';
       return;
     }
 
-    this.title.textContent = 'Ajouté au panier !';
+    this.heading.textContent = 'Ajouté au panier !';
     this.#prepareSecondItem(data.items?.[0]);
     if (!this.dialog.open) this.dialog.showModal();
   }
