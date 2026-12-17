@@ -68,32 +68,9 @@
                 "additional_class": ""
               },
               "blocks": {}
-            },
-            "text_livraison": {
-              "type": "text",
-              "name": "t:text",
-              "settings": {
-                "show_on_display": "desktop_and_mobile",
-                "text": "<p><strong>France</strong><br/>📦 Point Relais Mondial Relay — 3,00 € &nbsp;·&nbsp; <strong>Gratuite dès 30 €</strong><br/>🏠 Colissimo à domicile — 4,50 € &nbsp;·&nbsp; Gratuite dès 45 €<br/><small>Belgique · Espagne · Portugal · Allemagne · Italie : Point Relais gratuit dès 45 €</small></p>",
-                "text_style": "paragraph",
-                "paragraph_font_size": "normal",
-                "font_weight": 400,
-                "alignment": "left",
-                "alignment_mobile": "left",
-                "show_read_more": false,
-                "read_more_length": 200,
-                "read_more_text": "Voir plus",
-                "read_less_text": "Voir moins",
-                "truncate": false,
-                "truncate_length": 2,
-                "margin_top": 0,
-                "margin_bottom": 0,
-                "additional_class": ""
-              }
             }
           },
           "block_order": [
-            "text_livraison",
             "discount_code_GBacFY"
           ]
         },

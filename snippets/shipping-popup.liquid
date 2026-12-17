@@ -1,0 +1,92 @@
+{%- doc -%}
+  Popup d'ajout au panier avec la jauge « livraison offerte ».
+
+  @example
+  {% render 'shipping-popup' %}
+{%- enddoc -%}
+<script type="module" src="{{ 'shipping-popup.js' | asset_url }}"></script>
+
+<shipping-popup>
+  <dialog class="shipping-popup color-scheme-1" aria-labelledby="shipping-popup-title">
+    <div class="shipping-popup__inner">
+      <button class="shipping-popup__close" type="button" data-ref="shipping-popup-close" aria-label="Fermer">
+        {% render 'icon', icon: 'close' %}
+      </button>
+      <p class="h5 shipping-popup__title" id="shipping-popup-title">Ajouté au panier !</p>
+      <div class="shipping-popup__gauge" data-ref="shipping-popup-gauge" hidden></div>
+      <div class="shipping-popup__actions">
+        <button class="button button--full-width" type="button" data-ref="shipping-popup-cart">
+          <span>Voir mon panier</span>
+        </button>
+        <button class="button button--secondary button--full-width" type="button" data-ref="shipping-popup-close">
+          <span>Continuer mes achats</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</shipping-popup>
+
+{% stylesheet %}
+  .shipping-popup {
+    width: min(440px, calc(100vw - 32px));
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .shipping-popup::backdrop {
+    background: rgb(0 0 0 / 50%);
+  }
+
+  .shipping-popup__inner {
+    position: relative;
+    display: grid;
+    gap: 20px;
+    padding: 28px 24px 24px;
+    text-align: center;
+  }
+
+  .shipping-popup__title {
+    margin: 0;
+    padding: 0 28px;
+  }
+
+  .shipping-popup__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .shipping-popup__gauge {
+    padding: 16px;
+    border-radius: 8px;
+    background: rgb(30 132 73 / 10%);
+  }
+
+  .shipping-popup__gauge[hidden] {
+    display: none;
+  }
+
+  .shipping-popup__gauge .cart-progress-bar__label {
+    font-size: 1.15em;
+    font-weight: 700;
+  }
+
+  .shipping-popup__actions {
+    display: grid;
+    gap: 10px;
+  }
+{% endstylesheet %}

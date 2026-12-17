@@ -14,40 +14,6 @@
     "announcement_bar_r8QCCw": {
       "type": "announcement-bar",
       "blocks": {
-        "announcement_y7tnxm": {
-          "type": "_announcement",
-          "settings": {
-            "layout_gap": 10,
-            "additional_class": ""
-          },
-          "blocks": {
-            "text_Lk3QUw": {
-              "type": "text",
-              "settings": {
-                "show_on_display": "desktop_and_mobile",
-                "text": "<p>New ✨ : rotule levier de vitesse sans démontage de la tringlerie </p>",
-                "text_style": "paragraph",
-                "paragraph_font_size": "normal",
-                "font_weight": 400,
-                "alignment": "center",
-                "alignment_mobile": "center",
-                "show_read_more": false,
-                "read_more_length": 200,
-                "read_more_text": "Voir plus",
-                "read_less_text": "Voir moins",
-                "truncate": false,
-                "truncate_length": 2,
-                "margin_top": 0,
-                "margin_bottom": 0,
-                "additional_class": ""
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "text_Lk3QUw"
-          ]
-        },
         "announcement_VprFGF": {
           "type": "_announcement",
           "settings": {
@@ -190,7 +156,6 @@
         "announcement_noel26",
         "announcement_expedi",
         "announcement_VprFGF",
-        "announcement_y7tnxm",
         "announcement_TVKVNW"
       ],
       "name": "t:announcement_bar",

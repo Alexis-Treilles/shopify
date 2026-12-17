@@ -30,7 +30,10 @@ class CartIcon extends HTMLElement {
 
   onCartUpdated(event) {
     this.cartCount.textContent = event.detail.data.itemCount;
-    if (this.addToCartBehavior == 'open_cart') this.openCart();
+    // Après un ajout, le popup « livraison offerte » remplace l'ouverture du panier
+    const shippingPopup = document.querySelector('shipping-popup');
+    const popupOpens = shippingPopup?.handles?.(event.detail.data);
+    if (this.addToCartBehavior == 'open_cart' && !popupOpens) this.openCart();
 
     setTimeout(() => {
       this.ensureCartCountIsCorrect();
