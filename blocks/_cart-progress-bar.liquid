@@ -14,6 +14,21 @@
   {% if block.settings.progress_bar_based_on == 'value' %}
     {% assign step1_value = block.settings.step1_value | times: 100.0 %}
     {% assign step2_value = block.settings.step2_value | times: 100.0 %}
+    {%- liquid
+      comment
+        Seuils réels hors France : point relais offert dès 45 €, domicile dès 60 €.
+        Les autres pays n'ont pas ces paliers : la barre est masquée.
+      endcomment
+      assign ship_country = localization.country.iso_code
+      assign ship_eu_free = 'BE,ES,PT,DE,IT' | split: ','
+      assign hide_progress = false
+      if ship_eu_free contains ship_country
+        assign step1_value = 4500.0
+        assign step2_value = 6000.0
+      elsif ship_country != 'FR'
+        assign hide_progress = true
+      endif
+    -%}
     {% assign step3_value = block.settings.step3_value | times: 100.0 %}
 
     {% assign phrase = block.settings.step_completed_text %}
@@ -173,6 +188,13 @@
     and block.settings.step1_quantity != 0
   %}
     {% assign show_step1 = true %}
+  {% endif %}
+
+  {% if hide_progress %}
+    {% assign show_step1 = false %}
+  {% elsif ship_country and ship_country != 'FR' %}
+    {% assign phrase = phrase | replace: 'Colissimo', 'à domicile' %}
+    {% assign step2_label = step2_label | replace: 'Colissimo', 'à domicile' %}
   {% endif %}
 
   {% if show_step1 %}

@@ -59,7 +59,7 @@
               "type": "text",
               "settings": {
                 "show_on_display": "desktop_and_mobile",
-                "text": "<p>Livraison en point relai offerte dès 30€ d'achat !</p>",
+                "text": "<p>Livraison en point relais offerte dès 30 € d'achat en France !</p>",
                 "text_style": "paragraph",
                 "paragraph_font_size": "normal",
                 "font_weight": 400,
@@ -115,11 +115,82 @@
           "block_order": [
             "text_P6mECF"
           ]
+        },
+        "announcement_noel26": {
+          "type": "_announcement",
+          "settings": {
+            "layout_gap": 10,
+            "additional_class": "",
+            "date_end": "22/12/2026 23:59"
+          },
+          "blocks": {
+            "text_noel26": {
+              "type": "text",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<p>🎄 <strong>-15 % sur tout le site</strong> avec le code <strong>NOEL2026</strong>, jusqu'au 22 décembre</p>",
+                "text_style": "paragraph",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "center",
+                "alignment_mobile": "center",
+                "show_read_more": false,
+                "read_more_length": 200,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_noel26"
+          ]
+        },
+        "announcement_expedi": {
+          "type": "_announcement",
+          "settings": {
+            "layout_gap": 10,
+            "additional_class": ""
+          },
+          "blocks": {
+            "text_expedi": {
+              "type": "text",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<p>📦 Expéditions 2 fois par semaine</p>",
+                "text_style": "paragraph",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "center",
+                "alignment_mobile": "center",
+                "show_read_more": false,
+                "read_more_length": 200,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_expedi"
+          ]
         }
       },
       "block_order": [
-        "announcement_y7tnxm",
+        "announcement_noel26",
+        "announcement_expedi",
         "announcement_VprFGF",
+        "announcement_y7tnxm",
         "announcement_TVKVNW"
       ],
       "name": "t:announcement_bar",

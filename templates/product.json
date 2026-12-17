@@ -229,7 +229,7 @@
           "name": "t:text",
           "settings": {
             "show_on_display": "desktop_and_mobile",
-            "text": "<p><strong>🚚 Livraison</strong> — France · Belgique · Espagne · Suisse</p><p>📦 Point Relais — <strong>3,50 €</strong>  <strong>✓ Offerte dès 30 €</strong></p><p>🏠 Colissimo — <strong>7,50 €</strong>  <strong>✓ Offerte dès 45 €</strong></p>",
+            "text": "<p><strong>🚚 Livraison en France</strong></p><p>📦 Point Relais — <strong>3,00 €</strong>  <strong>✓ Offerte dès 30 €</strong></p><p>🏠 Colissimo — <strong>4,50 €</strong>  <strong>✓ Offerte dès 45 €</strong></p><p><strong>Belgique · Espagne · Portugal · Allemagne · Italie</strong> : Point Relais de 3 à 7 €, offert dès 45 €</p>",
             "text_style": "paragraph",
             "paragraph_font_size": "normal",
             "font_weight": 400,

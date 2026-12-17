@@ -5,6 +5,16 @@
   {% content_for 'block', type: 'group', id: 'group' %}
 {% enddoc %}
 
+{%- capture end_ts -%}{%- render 'promo-end-timestamp', date: block.settings.date_end -%}{%- endcapture -%}
+{%- liquid
+  assign end_ts = end_ts | strip | plus: 0
+  assign now_ts = 'now' | date: '%s' | plus: 0
+  assign expired = false
+  if end_ts > 0 and now_ts > end_ts
+    assign expired = true
+  endif
+-%}
+{%- if expired == false or request.design_mode -%}
 <li
   class="splide__slide announcement{%- if block.settings.additional_class != blank %} {{ block.settings.additional_class }}{% endif -%}"
   {{ block.shopify_attributes }}
@@ -16,6 +26,7 @@
     {% content_for 'blocks' %}
   </div>
 </li>
+{%- endif -%}
 
 {% stylesheet %}
   .announcement .slide {
@@ -74,6 +85,12 @@
       "min": 0,
       "max": 30,
       "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "date_end",
+      "label": "Date de fin",
+      "info": "Format JJ/MM/AAAA HH:MM. Vide : toujours affichée."
     },
     {
       "type": "header",

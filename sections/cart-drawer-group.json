@@ -74,7 +74,7 @@
               "name": "t:text",
               "settings": {
                 "show_on_display": "desktop_and_mobile",
-                "text": "<p>📦 Point Relais Mondial Relay — 4,00 € &nbsp;·&nbsp; <strong>Gratuite dès 30 €</strong><br/>🏠 Colissimo à domicile — 7,50 € &nbsp;·&nbsp; Gratuite dès 45 €<br/><small>France · Belgique · Espagne · Suisse</small></p>",
+                "text": "<p><strong>France</strong><br/>📦 Point Relais Mondial Relay — 3,00 € &nbsp;·&nbsp; <strong>Gratuite dès 30 €</strong><br/>🏠 Colissimo à domicile — 4,50 € &nbsp;·&nbsp; Gratuite dès 45 €<br/><small>Belgique · Espagne · Portugal · Allemagne · Italie : Point Relais gratuit dès 45 €</small></p>",
                 "text_style": "paragraph",
                 "paragraph_font_size": "normal",
                 "font_weight": 400,
