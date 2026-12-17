@@ -57,7 +57,7 @@ class ShippingPopup extends HTMLElement {
     this.gauge.hidden = !bar;
 
     if (data.source === 'shipping-popup') {
-      this.heading.textContent = 'Second article ajouté !';
+      this.heading.textContent = 'Article ajouté !';
       return;
     }
 
@@ -122,7 +122,7 @@ class ShippingPopup extends HTMLElement {
       trailingZeroDisplay: 'stripIfInteger',
     });
     this.addButton.disabled = !variant?.available;
-    this.addButton.firstElementChild.textContent = variant?.available ? `Ajouter un second | ${price}` : 'Indisponible';
+    this.addButton.firstElementChild.textContent = variant?.available ? `Ajouter un autre | ${price}` : 'Indisponible';
     this.error.hidden = true;
   }
 
