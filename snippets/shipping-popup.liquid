@@ -10,17 +10,17 @@
 <shipping-popup>
   <script type="application/json" data-ref="shipping-popup-texts">
     {
-      "added": {{ 'camaraid.popup.added' | t | json }},
-      "item_added": {{ 'camaraid.popup.item_added' | t | json }},
-      "another": {{ 'camaraid.popup.another' | t | json }},
-      "unavailable": {{ 'camaraid.popup.unavailable' | t | json }},
-      "free_relay": {{ 'camaraid.popup.free_relay' | t | json }},
-      "free_home": {{ 'camaraid.popup.free_home' | t | json }},
-      "pack_title": {{ 'camaraid.popup.pack_title' | t | json }},
-      "pack_text": {{ 'camaraid.popup.pack_text' | t | json }},
-      "add_rotule": {{ 'camaraid.popup.add_rotule' | t | json }},
-      "add_another": {{ 'camaraid.popup.add_another' | t | json }},
-      "error": {{ 'camaraid.popup.error' | t | json }}
+      "added": {{ 'camaraid.popup.added' | t | replace: '&#39;', "'" | json }},
+      "item_added": {{ 'camaraid.popup.item_added' | t | replace: '&#39;', "'" | json }},
+      "another": {{ 'camaraid.popup.another' | t | replace: '&#39;', "'" | json }},
+      "unavailable": {{ 'camaraid.popup.unavailable' | t | replace: '&#39;', "'" | json }},
+      "free_relay": {{ 'camaraid.popup.free_relay' | t | replace: '&#39;', "'" | json }},
+      "free_home": {{ 'camaraid.popup.free_home' | t | replace: '&#39;', "'" | json }},
+      "pack_title": {{ 'camaraid.popup.pack_title' | t | replace: '&#39;', "'" | json }},
+      "pack_text": {{ 'camaraid.popup.pack_text' | t | replace: '&#39;', "'" | json }},
+      "add_rotule": {{ 'camaraid.popup.add_rotule' | t | replace: '&#39;', "'" | json }},
+      "add_another": {{ 'camaraid.popup.add_another' | t | replace: '&#39;', "'" | json }},
+      "error": {{ 'camaraid.popup.error' | t | replace: '&#39;', "'" | json }}
     }
   </script>
   <dialog class="shipping-popup color-scheme-1" aria-labelledby="shipping-popup-title">
