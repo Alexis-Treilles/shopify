@@ -321,5 +321,39 @@
     "swatch_color_1_default": "Color 1",
     "swatch_color_2_default": "Color 2",
     "swatch_color_3_default": "Color 3"
+  },
+  "camaraid": {
+    "meta_description": "Camaraid — Piezas de plástico difíciles de encontrar y accesorios fabricados en Francia para Renault 4, R5, R6 y motos. Compatibilidad garantizada, envíos 2 veces por semana.",
+    "share_image_alt": "Rótulas de palanca de cambios para Renault 4 fabricadas por Camaraid",
+    "popup": {
+      "close": "Cerrar",
+      "added": "¡Añadido al carrito!",
+      "item_added": "¡Artículo añadido!",
+      "another": "¿Necesitas otro?",
+      "view_cart": "Ver mi carrito",
+      "continue": "Seguir comprando",
+      "unavailable": "No disponible",
+      "free_relay": " y el envío a punto Mondial Relay es gratis",
+      "free_home": " y el envío a domicilio es gratis",
+      "pack_title": "Pásate al pack de [size] rótulas por [price]",
+      "pack_text": "Añade una rótula por [extra][free].",
+      "add_rotule": "Añadir una rótula | [price]",
+      "add_another": "Añadir otro | [price]",
+      "error": "No se ha podido añadir, inténtalo de nuevo."
+    },
+    "pack": {
+      "one": "1 rótula",
+      "pack_of": "Pack de {{ size }} rótulas",
+      "recommended": "Recomendado",
+      "gift_relay": "Envío Mondial Relay gratis",
+      "gift_home": "Envío a domicilio gratis",
+      "nth": "Tu {{ number }}.ª rótula"
+    },
+    "drawer": {
+      "relay_html": "📦 Punto de recogida Mondial Relay (Francia) — 3,00 € &nbsp;·&nbsp; <strong>Gratis desde 30 €</strong>",
+      "home_html": "🏠 Colissimo a domicilio (Francia) — 4,50 € &nbsp;·&nbsp; Gratis desde 45 €",
+      "other_html": "Otros países: desde 3 € (Bélgica); punto de recogida gratis desde 45 € en Bélgica, España, Portugal, Alemania e Italia"
+    },
+    "fin_bobines_html": "<strong>Versión «Fin de bobines»</strong>: rótula fabricada con restos de material. El color es aleatorio y puede no coincidir con las fotos. Puede presentar defectos estéticos que no afectan a su funcionamiento."
   }
 }

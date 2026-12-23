@@ -26,15 +26,15 @@
       assign gift_2 = ''
       assign gift_3 = ''
       if country == 'FR'
-        assign gift_2 = 'Livraison Mondial Relay offerte'
-        assign gift_3 = 'Livraison à domicile offerte'
+        assign gift_2 = 'camaraid.pack.gift_relay' | t
+        assign gift_3 = 'camaraid.pack.gift_home' | t
       elsif relay_free_from_45 contains country
-        assign gift_3 = 'Livraison Mondial Relay offerte'
+        assign gift_3 = 'camaraid.pack.gift_relay' | t
       endif
     -%}
     <label class="rotule-pack__choice" data-pack-size="1">
       <input type="radio" name="rotule_pack" value="1" checked>
-      <span class="rotule-pack__text"><strong>1 rotule</strong></span>
+      <span class="rotule-pack__text"><strong>{{ 'camaraid.pack.one' | t }}</strong></span>
       <strong data-ref="rotule-pack-price">{{ current.price | money }}</strong>
     </label>
     {%- for size in (2..3) -%}
@@ -48,8 +48,8 @@
         <input type="radio" name="rotule_pack" value="{{ size }}">
         <span class="rotule-pack__text">
           <span class="rotule-pack__name">
-            <strong>Pack de {{ size }} rotules</strong>
-            {% if size == 2 %}<span class="rotule-pack__badge">Recommandé</span>{% endif %}
+            <strong>{{ 'camaraid.pack.pack_of' | t: size: size }}</strong>
+            {% if size == 2 %}<span class="rotule-pack__badge">{{ 'camaraid.pack.recommended' | t }}</span>{% endif %}
           </span>
           {% if gift != blank %}<span class="rotule-pack__gift">{{ gift }}</span>{% endif %}
         </span>
@@ -61,7 +61,7 @@
     {%- endfor -%}
     {%- for number in (2..3) -%}
       <div class="rotule-pack__extra" data-ref="rotule-pack-extra" hidden>
-        <p>Votre {{ number }}e rotule</p>
+        <p>{{ 'camaraid.pack.nth' | t: number: number }}</p>
         <div class="option-selects" data-ref="rotule-pack-options"></div>
       </div>
     {%- endfor -%}

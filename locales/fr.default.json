@@ -321,5 +321,39 @@
     "swatch_color_1_default": "Couleur 1",
     "swatch_color_2_default": "Couleur 2",
     "swatch_color_3_default": "Couleur 3"
+  },
+  "camaraid": {
+    "meta_description": "Camaraid — Pièces plastiques rares et accessoires fabriqués en France pour Renault 4L, R5, R6 et motos. Compatibilité garantie, expédié 2 fois par semaine.",
+    "share_image_alt": "Rotules de levier de vitesse Renault 4 fabriquées par Camaraid",
+    "popup": {
+      "close": "Fermer",
+      "added": "Ajouté au panier !",
+      "item_added": "Article ajouté !",
+      "another": "Besoin d'un autre ?",
+      "view_cart": "Voir mon panier",
+      "continue": "Continuer mes achats",
+      "unavailable": "Indisponible",
+      "free_relay": " et la livraison Mondial Relay est offerte",
+      "free_home": " et la livraison à domicile est offerte",
+      "pack_title": "Passez au pack de [size] rotules à [price]",
+      "pack_text": "Ajoutez une rotule pour [extra][free].",
+      "add_rotule": "Ajouter une rotule | [price]",
+      "add_another": "Ajouter un autre | [price]",
+      "error": "L'ajout a échoué, veuillez réessayer."
+    },
+    "pack": {
+      "one": "1 rotule",
+      "pack_of": "Pack de {{ size }} rotules",
+      "recommended": "Recommandé",
+      "gift_relay": "Livraison Mondial Relay offerte",
+      "gift_home": "Livraison à domicile offerte",
+      "nth": "Votre {{ number }}e rotule"
+    },
+    "drawer": {
+      "relay_html": "📦 Point Relais Mondial Relay (France) — 3,00 € &nbsp;·&nbsp; <strong>Gratuite dès 30 €</strong>",
+      "home_html": "🏠 Colissimo à domicile (France) — 4,50 € &nbsp;·&nbsp; Gratuite dès 45 €",
+      "other_html": "Autres pays : à partir de 3 € (Belgique), Point Relais gratuit dès 45 € en Belgique, Espagne, Portugal, Allemagne et Italie"
+    },
+    "fin_bobines_html": "<strong>Version « Fin de bobines »</strong> : rotule fabriquée avec des fins de bobines de filament. La couleur est aléatoire et ne correspond pas forcément aux photos. Des défauts esthétiques peuvent être visibles, sans impact sur le fonctionnement."
   }
 }

@@ -1,0 +1,359 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "404": {
+    "back_to_shopping": "Voltar às compras",
+    "not_found": "Página não encontrada.",
+    "title": "404"
+  },
+  "accessibility": {
+    "country_region": "País/Região",
+    "country_results_count": "[count] países encontrados",
+    "find_country": "Procurar um país"
+  },
+  "actions": {
+    "reset": "Repor"
+  },
+  "blocks": {
+    "load_video": "Carregar vídeo {{ description }}",
+    "read_less": "Mostrar menos",
+    "read_more": "Mostrar mais"
+  },
+  "blog": {
+    "article_comments": "Comentários",
+    "article_metadata_html": "{{ date }} por {{ author }}",
+    "comment_form_body": "Comentário",
+    "comment_form_email": "E-mail",
+    "comment_form_name": "Nome",
+    "comment_form_submit": "Publicar",
+    "comment_form_title": "Adicionar um comentário",
+    "empty": "Nenhum artigo encontrado"
+  },
+  "breadcrumbs": {
+    "home": "Início"
+  },
+  "cart": {
+    "checkout": "Finalizar compra",
+    "code_already_applied": "Este código de desconto já está aplicado",
+    "code_not_applicable": "Este código de desconto não é aplicável",
+    "continue_shopping": "Continuar a comprar",
+    "discount": "Desconto",
+    "empty_title": "O seu carrinho está vazio",
+    "error_apply_discount": "Erro ao aplicar o código de desconto",
+    "error_remove_discount": "Erro ao remover o código de desconto",
+    "estimated_total": "Total estimado",
+    "please_insert_a_code": "Introduza um código",
+    "product_added_to_cart": "Produto adicionado ao carrinho",
+    "remove": "Remover",
+    "title": "Carrinho",
+    "update": "Atualizar"
+  },
+  "collections": {
+    "collections_empty": "Nenhuma coleção encontrada",
+    "empty": "Nenhum produto encontrado",
+    "filters": {
+      "clear": "Repor",
+      "filter": "Filtros",
+      "filter_and_sort": "Filtrar e ordenar",
+      "from": "De",
+      "to": "até"
+    },
+    "sorting": {
+      "sort_by": "Ordenar por"
+    },
+    "title": "Coleções"
+  },
+  "contact": {
+    "email": "E-mail",
+    "first_name": "Nome",
+    "last_name": "Apelido",
+    "message": "Mensagem",
+    "phone": "Telefone",
+    "submit": "Enviar",
+    "success": "A sua mensagem foi enviada com sucesso."
+  },
+  "content": {
+    "language": "Idioma",
+    "localization_region_and_language": "Região e idioma",
+    "no_results_found": "Nenhum resultado encontrado",
+    "search": "Pesquisar"
+  },
+  "customer": {
+    "account": {
+      "addresses": "Moradas",
+      "default_address": "Morada predefinida",
+      "logout": "Terminar sessão",
+      "orders": "Encomendas",
+      "return": "Voltar",
+      "title": "Conta",
+      "view_addresses": "Ver moradas"
+    },
+    "activate_account": {
+      "cancel": "Cancelar",
+      "password": "Palavra-passe",
+      "password_confirm": "Confirmar palavra-passe",
+      "submit": "Ativar conta",
+      "subtext": "Introduza a sua palavra-passe para ativar a conta.",
+      "title": "Ativação da conta"
+    },
+    "addresses": {
+      "add_new": "Adicionar uma morada",
+      "address1": "Morada",
+      "address2": "Apartamento, andar, etc.",
+      "cancel": "Cancelar",
+      "city": "Localidade",
+      "company": "Empresa",
+      "country": "País",
+      "default_address": "Morada predefinida",
+      "delete": "Eliminar",
+      "delete_address": "Eliminar morada",
+      "edit": "Editar",
+      "edit_address": "Editar morada",
+      "edit_default_address": "Editar morada predefinida",
+      "first_name": "Nome",
+      "last_name": "Apelido",
+      "phone": "Telefone",
+      "province": "Distrito",
+      "set_default": "Definir como morada predefinida",
+      "title": "Moradas",
+      "update": "Atualizar",
+      "zip": "Código postal"
+    },
+    "login": {
+      "cancel": "Cancelar",
+      "create_account": "Criar uma conta",
+      "email": "E-mail",
+      "forgot_password": "Esqueceu-se da palavra-passe?",
+      "guest_continue": "Continuar como convidado",
+      "guest_title": "Conta de convidado",
+      "password": "Palavra-passe",
+      "reset_password": "Repor palavra-passe",
+      "reset_password_error": "Erro ao repor a palavra-passe",
+      "reset_password_success": "Palavra-passe reposta com sucesso",
+      "submit": "Iniciar sessão",
+      "title": "Iniciar sessão"
+    },
+    "order": {
+      "billing_address": "Morada de faturação",
+      "cancelled_html": "Cancelada em {{ date }}",
+      "cancelled_reason": "Motivo do cancelamento: {{ reason }}",
+      "date": "Data",
+      "date_html": "Encomendado em {{ date }}",
+      "discount": "Desconto",
+      "fulfilled_at_html": "Expedido em {{ date }}",
+      "fulfillment_status": "Estado da expedição",
+      "payment_status": "Estado do pagamento",
+      "price": "Preço",
+      "product": "Produto",
+      "products": "Produtos",
+      "quantity": "Quantidade",
+      "return_to_account": "Voltar à conta",
+      "shipping": "Envio",
+      "shipping_address": "Morada de envio",
+      "sku": "SKU",
+      "subtotal": "Subtotal",
+      "tax": "Imposto",
+      "title": "Encomenda {{ name }}",
+      "total": "Total",
+      "total_due": "Total a pagar",
+      "total_duties": "Total de direitos aduaneiros",
+      "total_refunded": "Total reembolsado",
+      "track_shipment": "Seguir envio"
+    },
+    "orders": {
+      "date": "Data",
+      "fulfillment_status": "Estado da expedição",
+      "none": "Nenhuma encomenda encontrada",
+      "order": "Encomenda",
+      "order_number": "Número da encomenda",
+      "orders": "Encomendas",
+      "payment_status": "Estado do pagamento",
+      "total": "Total"
+    },
+    "register": {
+      "back_to_login": "Voltar ao início de sessão",
+      "email": "E-mail",
+      "first_name": "Nome",
+      "last_name": "Apelido",
+      "password": "Palavra-passe",
+      "submit": "Criar conta",
+      "subtext": "Introduza os seus dados para criar uma conta.",
+      "title": "Criar conta"
+    },
+    "reset_password": {
+      "password": "Palavra-passe",
+      "password_confirm": "Confirmar palavra-passe",
+      "submit": "Repor palavra-passe",
+      "subtext": "Introduza a nova palavra-passe.",
+      "title": "Repor palavra-passe"
+    }
+  },
+  "customers": {
+    "login": {
+      "email": "E-mail",
+      "password": "Palavra-passe",
+      "submit": "Iniciar sessão",
+      "title": "Iniciar sessão"
+    }
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Adicionar à Apple Wallet",
+    "card": "Cartão-presente",
+    "expired": "Este cartão-presente expirou",
+    "expires_on": "Expira em {{ expires_on }}",
+    "use_at_checkout": "Utilize este cartão-presente ao finalizar a compra"
+  },
+  "header": {
+    "account": "Conta",
+    "menu_close": "Fechar menu",
+    "menu_open": "Abrir menu",
+    "notification_image_alt": "Imagem da notificação"
+  },
+  "newsletter": {
+    "success": "A sua subscrição da newsletter foi registada."
+  },
+  "password": {
+    "enter": "Entrar na loja",
+    "password": "Palavra-passe",
+    "title": "Esta loja é privada"
+  },
+  "placeholder": {
+    "placeholder_banner_alt": "Banner",
+    "placeholder_image_alt": "Imagem",
+    "placeholder_video_alt": "Vídeo"
+  },
+  "placeholders": {
+    "search": "Pesquisar"
+  },
+  "powered_by_fullstack": "Site criado com o tema Fullstack",
+  "products": {
+    "add": "Adicionar",
+    "add_to_cart": "Adicionar ao carrinho",
+    "add_to_cart_unavailable": "Indisponível",
+    "added": "Adicionado",
+    "image_alt": "Imagem do produto",
+    "inventory_in_stock": "Em stock",
+    "inventory_low_stock": "Stock reduzido",
+    "inventory_low_stock_show_count": "{{ count }} artigos em stock",
+    "inventory_out_of_stock": "Esgotado",
+    "no_product": "Selecione um produto nas definições da secção",
+    "remove": "Remover",
+    "reviews": "avaliações",
+    "sales": "Em promoção",
+    "save": "Poupe",
+    "sold_out": "Esgotado"
+  },
+  "search": {
+    "no_results_html": "Nenhum resultado para {{ terms }}",
+    "placeholder": "Pesquisar",
+    "results_for_html": "{{ count }} resultados para {{ terms }}",
+    "submit": "Pesquisar",
+    "title": "Pesquisar",
+    "products": "Produtos",
+    "collections": "Coleções",
+    "pages_and_articles": "Páginas e artigos"
+  },
+  "theme": {
+    "consoleLogFullstack": "Esta loja utiliza o tema Fullstack.",
+    "consoleLogFullstackUrl": "Visite https://www.themefullstack.com para saber mais."
+  },
+  "timer": {
+    "days": "Dias",
+    "hours": "Horas",
+    "minutes": "Minutos",
+    "seconds": "Segundos"
+  },
+  "video": {
+    "pause": "Pausa",
+    "pause_video": "Pausar o vídeo",
+    "play": "Reproduzir",
+    "play_video": "Reproduzir o vídeo"
+  },
+  "wishlist": {
+    "empty": "A sua lista de desejos está vazia",
+    "product_added_to_wishlist": "Produto adicionado à lista de desejos",
+    "product_removed_from_wishlist": "Produto removido da lista de desejos",
+    "title": "Lista de desejos"
+  },
+  "demo": {
+    "typographies": "Tipografías",
+    "icons_and_rating": "Iconos y estrellas de valoración",
+    "buttons": "Botones",
+    "accordions": "Acordeones",
+    "badges": "Insignias",
+    "checkboxes": "Casillas de verificación",
+    "radio_buttons": "Botones de opción",
+    "selectors": "Selectores",
+    "input_fields": "Campos de entrada",
+    "color_swatches": "Muestras de color",
+    "popup": "Ventana emergente",
+    "price": "Precio",
+    "title_1_preset_default": "Título H1",
+    "title_2_preset_default": "Título H2",
+    "title_3_preset_default": "Título H3",
+    "title_4_preset_default": "Título H4",
+    "title_5_preset_default": "Título H5",
+    "title_6_preset_default": "Título H6",
+    "text_paragraph_preset_default": "Esto es un párrafo, esto es un párrafo, esto es un párrafo, esto es un párrafo, esto es un párrafo.",
+    "button_with_icon_default": "Botón con icono",
+    "button_full_width_default": "Botón de ancho completo",
+    "button_small_default": "Botón pequeño",
+    "checkbox_checked_default": "Casilla de verificación premarcada",
+    "checkbox_default": "Casilla de verificación",
+    "checkbox_disabled_default": "Casilla de verificación deshabilitada",
+    "radio_checked_default": "Botón de opción premarcado",
+    "radio_default": "Botón de opción",
+    "radio_disabled_default": "Botón de opción deshabilitado",
+    "textfield_default": "Campo de entrada",
+    "textfield_small_default": "Campo pequeño",
+    "textfield_disabled_default": "Campo deshabilitado",
+    "textfield_full_width_default": "Campo de ancho completo",
+    "swatch_image_1_default": "Pistacho",
+    "swatch_image_2_default": "Chocolate",
+    "swatch_image_3_default": "Fresa",
+    "swatch_color_1_default": "Color 1",
+    "swatch_color_2_default": "Color 2",
+    "swatch_color_3_default": "Color 3"
+  },
+  "camaraid": {
+    "meta_description": "Camaraid — Peças de plástico difíceis de encontrar e acessórios fabricados em França para Renault 4L, R5, R6 e motos. Compatibilidade garantida, envios 2 vezes por semana.",
+    "share_image_alt": "Rótulas de alavanca das mudanças para Renault 4L fabricadas pela Camaraid",
+    "popup": {
+      "close": "Fechar",
+      "added": "Adicionado ao carrinho!",
+      "item_added": "Artigo adicionado!",
+      "another": "Precisa de outro?",
+      "view_cart": "Ver o meu carrinho",
+      "continue": "Continuar a comprar",
+      "unavailable": "Indisponível",
+      "free_relay": " e o envio para ponto Mondial Relay é grátis",
+      "free_home": " e a entrega ao domicílio é grátis",
+      "pack_title": "Passe para o pack de [size] rótulas por [price]",
+      "pack_text": "Adicione uma rótula por [extra][free].",
+      "add_rotule": "Adicionar uma rótula | [price]",
+      "add_another": "Adicionar outro | [price]",
+      "error": "Não foi possível adicionar, tente novamente."
+    },
+    "pack": {
+      "one": "1 rótula",
+      "pack_of": "Pack de {{ size }} rótulas",
+      "recommended": "Recomendado",
+      "gift_relay": "Envio Mondial Relay grátis",
+      "gift_home": "Entrega ao domicílio grátis",
+      "nth": "A sua {{ number }}.ª rótula"
+    },
+    "drawer": {
+      "relay_html": "📦 Ponto de recolha Mondial Relay (França) — 3,00 € &nbsp;·&nbsp; <strong>Grátis a partir de 30 €</strong>",
+      "home_html": "🏠 Colissimo ao domicílio (França) — 4,50 € &nbsp;·&nbsp; Grátis a partir de 45 €",
+      "other_html": "Outros países: desde 3 € (Bélgica); ponto de recolha grátis a partir de 45 € na Bélgica, Espanha, Portugal, Alemanha e Itália"
+    },
+    "fin_bobines_html": "<strong>Versão «Fin de bobines»</strong>: rótula fabricada com restos de material. A cor é aleatória e pode não corresponder às fotografias. Podem ser visíveis defeitos estéticos, sem impacto no funcionamento."
+  }
+}

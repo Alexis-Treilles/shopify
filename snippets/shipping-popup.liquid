@@ -8,15 +8,30 @@
 <script type="module" src="{{ 'shipping-popup.js' | asset_url }}"></script>
 
 <shipping-popup>
+  <script type="application/json" data-ref="shipping-popup-texts">
+    {
+      "added": {{ 'camaraid.popup.added' | t | json }},
+      "item_added": {{ 'camaraid.popup.item_added' | t | json }},
+      "another": {{ 'camaraid.popup.another' | t | json }},
+      "unavailable": {{ 'camaraid.popup.unavailable' | t | json }},
+      "free_relay": {{ 'camaraid.popup.free_relay' | t | json }},
+      "free_home": {{ 'camaraid.popup.free_home' | t | json }},
+      "pack_title": {{ 'camaraid.popup.pack_title' | t | json }},
+      "pack_text": {{ 'camaraid.popup.pack_text' | t | json }},
+      "add_rotule": {{ 'camaraid.popup.add_rotule' | t | json }},
+      "add_another": {{ 'camaraid.popup.add_another' | t | json }},
+      "error": {{ 'camaraid.popup.error' | t | json }}
+    }
+  </script>
   <dialog class="shipping-popup color-scheme-1" aria-labelledby="shipping-popup-title">
     <div class="shipping-popup__inner">
-      <button class="shipping-popup__close" type="button" data-ref="shipping-popup-close" aria-label="Fermer">
+      <button class="shipping-popup__close" type="button" data-ref="shipping-popup-close" aria-label="{{ 'camaraid.popup.close' | t }}">
         {% render 'icon', icon: 'close' %}
       </button>
-      <p class="h5 shipping-popup__title" id="shipping-popup-title">Ajouté au panier !</p>
+      <p class="h5 shipping-popup__title" id="shipping-popup-title">{{ 'camaraid.popup.added' | t }}</p>
       <div class="shipping-popup__gauge" data-ref="shipping-popup-gauge" hidden></div>
       <form class="shipping-popup__again" data-ref="shipping-popup-again" hidden>
-        <p class="shipping-popup__again-title" data-ref="shipping-popup-again-title">Besoin d'un autre ?</p>
+        <p class="shipping-popup__again-title" data-ref="shipping-popup-again-title">{{ 'camaraid.popup.another' | t }}</p>
         <p class="shipping-popup__again-text" data-ref="shipping-popup-again-text" hidden></p>
         <div class="option-selects" data-ref="shipping-popup-options"></div>
         <button class="button button--secondary button--full-width" type="submit" data-ref="shipping-popup-add">
@@ -26,10 +41,10 @@
       </form>
       <div class="shipping-popup__actions">
         <button class="button button--full-width" type="button" data-ref="shipping-popup-cart">
-          <span>Voir mon panier</span>
+          <span>{{ 'camaraid.popup.view_cart' | t }}</span>
         </button>
         <button class="button button--secondary button--full-width" type="button" data-ref="shipping-popup-close">
-          <span>Continuer mes achats</span>
+          <span>{{ 'camaraid.popup.continue' | t }}</span>
         </button>
       </div>
     </div>

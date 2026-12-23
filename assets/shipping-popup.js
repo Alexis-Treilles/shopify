@@ -19,6 +19,7 @@ class ShippingPopup extends HTMLElement {
     this.options = ref('options');
     this.addButton = ref('add');
     this.error = ref('error');
+    this.texts = JSON.parse(ref('texts').textContent); // textes dans la langue de la page (locales/*.json)
     this.cartUpdatedHandler = this.#onCartUpdated.bind(this);
 
     document.addEventListener(ThemeEvents.cartUpdated, this.cartUpdatedHandler);
@@ -61,9 +62,9 @@ class ShippingPopup extends HTMLElement {
     this.gauge.hidden = !bar;
 
     if (data.source === 'shipping-popup') {
-      this.heading.textContent = 'Article ajouté !';
+      this.heading.textContent = this.texts.item_added;
     } else {
-      this.heading.textContent = 'Ajouté au panier !';
+      this.heading.textContent = this.texts.added;
     }
     this.#prepareNextItem(data.items?.[0]);
     if (!this.dialog.open) this.dialog.showModal();
@@ -112,25 +113,30 @@ class ShippingPopup extends HTMLElement {
     }
   }
 
+  /** Remplace les [mots] entre crochets d'un texte traduit */
+  #fill(key, values) {
+    return this.texts[key].replace(/\[(\w+)\]/g, (match, name) => values[name] ?? match);
+  }
+
   #selectedVariant() {
     return readOptionSelects(this.options, this.variants, this.added);
   }
 
   #updateAddButton() {
     const variant = this.#selectedVariant();
-    let text = 'Indisponible';
+    let text = this.texts.unavailable;
     if (this.offer && variant) {
       const size = this.rotules.length + 1;
       const pack = packPrice([...this.rotules, variant]);
       const extra = formatPrice(pack - packPrice(this.rotules));
-      const delivery = size === 2 ? 'la livraison Mondial Relay' : 'la livraison à domicile';
-      const freeShipping = window.Shopify?.country === 'FR' ? ` et ${delivery} est offerte` : '';
-      this.againTitle.textContent = `Passez au pack de ${size} rotules à ${formatPrice(pack)}`;
-      this.againText.textContent = `Ajoutez une rotule pour ${extra}${freeShipping}.`;
-      if (variant.available) text = `Ajouter une rotule | ${extra}`;
+      const delivery = size === 2 ? this.texts.free_relay : this.texts.free_home;
+      const freeShipping = window.Shopify?.country === 'FR' ? delivery : '';
+      this.againTitle.textContent = this.#fill('pack_title', { size, price: formatPrice(pack) });
+      this.againText.textContent = this.#fill('pack_text', { extra, free: freeShipping });
+      if (variant.available) text = this.#fill('add_rotule', { price: extra });
     } else {
-      this.againTitle.textContent = "Besoin d'un autre ?";
-      if (variant?.available) text = `Ajouter un autre | ${formatPrice(variant.price)}`;
+      this.againTitle.textContent = this.texts.another;
+      if (variant?.available) text = this.#fill('add_another', { price: formatPrice(variant.price) });
     }
     this.againText.hidden = !this.offer;
     this.addButton.disabled = !variant?.available;
@@ -170,7 +176,7 @@ class ShippingPopup extends HTMLElement {
         ),
       );
     } catch (error) {
-      this.error.textContent = error.message || "L'ajout a échoué, veuillez réessayer.";
+      this.error.textContent = error.message || this.texts.error;
       this.error.hidden = false;
     } finally {
       this.adding = false;
