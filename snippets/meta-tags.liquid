@@ -54,6 +54,17 @@
       assign product_image_url = product.featured_image | image_url: width: 1200
       assign product_image_url = 'https:' | append: product_image_url
     endif
+
+    # Délais annoncés à Google, en jours calendaires (politique d'expédition : 3 jours ouvrés, puis Mondial Relay 4 à 6 jours ouvrés)
+    assign handling_min = 0
+    assign handling_max = 5
+    # Vacances : date de reprise des expéditions. Une date passée n'a aucun effet.
+    assign shipping_resume = '2027-01-04' | date: '%s' | plus: 0
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    if shipping_resume > now_seconds
+      assign handling_min = shipping_resume | minus: now_seconds | divided_by: 86400.0 | ceil
+      assign handling_max = handling_min | plus: 3
+    endif
   -%}
   <script type="application/ld+json">
   {
@@ -87,7 +98,30 @@
         "shippingDestination": {
           "@type": "DefinedRegion",
           "addressCountry": "FR"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": {{ handling_min }},
+            "maxValue": {{ handling_max }},
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 4,
+            "maxValue": 8,
+            "unitCode": "DAY"
+          }
         }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": ["FR", "BE", "DE", "ES", "PT", "IT", "NL", "DK", "PL"],
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
       }
     }
     {%- if jm_count > 0 and jm_rating != blank -%},
