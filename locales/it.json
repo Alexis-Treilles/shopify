@@ -40,7 +40,7 @@
     "home": "Home"
   },
   "cart": {
-    "checkout": "Cassa",
+    "checkout": "Vai al pagamento",
     "code_already_applied": "Questo codice sconto è già stato applicato",
     "code_not_applicable": "Questo codice sconto non è applicabile",
     "continue_shopping": "Continua lo shopping",
@@ -321,5 +321,39 @@
     "swatch_color_1_default": "Colore 1",
     "swatch_color_2_default": "Colore 2",
     "swatch_color_3_default": "Colore 3"
+  },
+  "camaraid": {
+    "meta_description": "Camaraid — Ricambi in plastica introvabili e accessori fabbricati in Francia per Renault 4, R5, R6 e moto. Compatibilità garantita, spedizioni 2 volte a settimana.",
+    "share_image_alt": "Snodi leva del cambio per Renault 4 fabbricati da Camaraid",
+    "popup": {
+      "close": "Chiudi",
+      "added": "Aggiunto al carrello!",
+      "item_added": "Articolo aggiunto!",
+      "another": "Te ne serve un altro?",
+      "view_cart": "Vedi il carrello",
+      "continue": "Continua gli acquisti",
+      "unavailable": "Non disponibile",
+      "free_relay": " e la spedizione Mondial Relay è gratuita",
+      "free_home": " e la spedizione a domicilio è gratuita",
+      "pack_title": "Passa al pack da [size] snodi a [price]",
+      "pack_text": "Aggiungi uno snodo per [extra][free].",
+      "add_rotule": "Aggiungi uno snodo | [price]",
+      "add_another": "Aggiungi un altro | [price]",
+      "error": "Impossibile aggiungere l'articolo, riprova."
+    },
+    "pack": {
+      "one": "1 snodo",
+      "pack_of": "Pack da {{ size }} snodi",
+      "recommended": "Consigliato",
+      "gift_relay": "Spedizione Mondial Relay gratuita",
+      "gift_home": "Spedizione a domicilio gratuita",
+      "nth": "Il tuo {{ number }}º snodo"
+    },
+    "drawer": {
+      "relay_html": "📦 Punto di ritiro Mondial Relay (Francia) — 3,00 € &nbsp;·&nbsp; <strong>Gratis da 30 €</strong>",
+      "home_html": "🏠 Colissimo a domicilio (Francia) — 4,50 € &nbsp;·&nbsp; Gratis da 45 €",
+      "other_html": "Altri paesi: a partire da 3 € (Belgio); punto di ritiro gratuito da 45 € in Belgio, Spagna, Portogallo, Germania e Italia"
+    },
+    "fin_bobines_html": "<strong>Versione «Fin de bobines»</strong>: snodo fabbricato con rimanenze di materiale. Il colore è casuale e può non corrispondere alle foto. Possono essere visibili difetti estetici, senza alcun effetto sul funzionamento."
   }
 }
