@@ -79,7 +79,7 @@
               "name": "t:text",
               "settings": {
                 "show_on_display": "desktop_and_mobile",
-                "text": "<p><strong>🚚 Livraison en France</strong></p><p>📦 Point Relais — <strong>3,00 €</strong>  <strong>✓ Offerte dès 30 €</strong></p><p>🏠 Colissimo — <strong>4,50 €</strong>  <strong>✓ Offerte dès 45 €</strong></p><p><strong>🌍 Autres pays, livraison à partir de :</strong><br/>Belgique <strong>3 €</strong> · Allemagne, Espagne, Portugal <strong>5 €</strong> · Italie, Pologne <strong>7 €</strong> · Pays-Bas, Danemark <strong>12 €</strong> · Guyane <strong>14 €</strong> · Maroc, Algérie, Tunisie, Amérique du Sud <strong>18 €</strong></p><p>Point Relais offert dès 45 € en Belgique, Allemagne, Espagne, Portugal et Italie</p>",
+                "text": "<p><strong>🚚 Livraison en France</strong></p><p>📦 Point Relais — <strong>3,00 €</strong>  <strong>✓ Offerte dès 30 €</strong></p><p>🏠 Colissimo — <strong>4,50 €</strong>  <strong>✓ Offerte dès 45 €</strong></p><p><strong>🌍 Autres pays, livraison à partir de :</strong><br/>Belgique <strong>3 €</strong> · Allemagne, Espagne, Portugal <strong>5 €</strong> · Italie, Pologne <strong>7 €</strong> · Pays-Bas, Danemark, Irlande <strong>12 €</strong> · Guyane <strong>14 €</strong> · Maroc, Algérie, Tunisie, Amérique du Sud <strong>18 €</strong></p><p>Point Relais offert dès 45 € en Belgique, Allemagne, Espagne, Portugal et Italie</p>",
                 "text_style": "paragraph",
                 "paragraph_font_size": "normal",
                 "font_weight": 400,
